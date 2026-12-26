@@ -21,7 +21,7 @@ if [ "$KIND" = web ]; then
     printf 'GEMINI_API_KEY=%s\nAPI_KEY=%s\nVITE_GEMINI_API_KEY=%s\n' \
       "$GEMINI_API_KEY" "$GEMINI_API_KEY" "$GEMINI_API_KEY" > .env.local
   fi
-  if [ -f package-lock.json ]; then npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+  if [ -f package-lock.json ]; then npm ci --no-audit --no-fund || npm install --no-audit --no-fund--legacy-peer-deps
   else npm install --no-audit --no-fund; fi
   if node -e 'process.exit(require("./package.json").scripts?.build ? 0 : 1)'; then
     npm run build
